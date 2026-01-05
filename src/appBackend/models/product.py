@@ -8,3 +8,5 @@ class Products(Base):
     name = Column(String, nullable=False)
     description = Column(String)
     price = Column(Float, nullable=False)
+
+    image = Column(String(500), nullable=True)

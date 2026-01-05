@@ -1,4 +1,4 @@
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, ConfigDict
 
 
 class ProductCreate(BaseModel):
@@ -14,10 +14,13 @@ class ProductUpdate(BaseModel):
 
 
 class AllProducts(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
     id:int
     name:str
     description:str|None
     price:float
+    image: str | None
 
-    class Config:
-        from_attributes = True
+    # class Config:
+    #     from_attributes = True
